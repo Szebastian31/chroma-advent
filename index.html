@@ -136,7 +136,19 @@ a.file:hover{box-shadow:0 0 0 1.5px var(--ink)}
 /* footer */
 footer{margin-top:56px;text-align:center;color:var(--ink2);font-size:13px}
 footer .terms{max-width:520px;margin:0 auto 18px}
-.coffee{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:99px;background:var(--paper);box-shadow:0 0 0 1px var(--line);text-decoration:none;font-weight:600;color:var(--ink);margin-bottom:20px}
+/* buycoffee.to: three cups in the footer, the small share button in each door */
+.coffee{max-width:433px;margin:0 auto 26px;padding:22px 18px 18px;border-radius:22px;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 18px 40px -30px rgba(31,40,64,.5)}
+.coffee h3{font:400 24px/1.1 var(--serif);color:var(--ink);margin:0 0 4px}
+.coffee p{font-size:13px;margin:0 0 14px}
+.cups{display:flex;gap:8px}
+.cups a{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px 12px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line),0 8px 16px -10px rgba(31,40,64,.35);text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.cups a:hover{transform:translateY(-2px);box-shadow:0 0 0 1.5px var(--gold),0 12px 22px -12px rgba(31,40,64,.45)}
+.cups img{width:29px;height:29px}
+.cups b{font:700 14px/1 var(--sans)}
+.cups small{font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.bcbtn{display:block;width:fit-content;margin:22px auto 0;border-radius:12px;transition:transform .2s}
+.bcbtn:hover{transform:translateY(-2px)}
+.bcbtn img{display:block;width:200px;height:auto}
 .preview{position:sticky;top:0;z-index:5;background:var(--cran);color:#fff;text-align:center;font:600 12px/1 var(--sans);letter-spacing:.08em;padding:9px}
 .toast{position:fixed;left:50%;bottom:64px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;transition:.25s;z-index:30;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -160,7 +172,7 @@ footer .terms{max-width:520px;margin:0 auto 18px}
   <main class="grid" id="grid"></main>
 
   <footer>
-    <a class="coffee" id="coffee" hidden target="_blank" rel="noopener">☕ Buy me a coffee</a>
+    <div class="coffee" id="coffee" hidden><h3>Buy me a coffee</h3><p>Everything here is free. If a door made your December, a coffee keeps the next one coming.</p><div class="cups" id="cups"></div></div>
     <p class="terms">Free for personal use: your phone, your prints, your gifts. Please don't resell or reupload the files. Sharing a screenshot and a link back is always welcome.</p>
     <p>#ChromaAdvent</p>
   </footer>
@@ -238,6 +250,7 @@ async function open(n){const d=DOORS.find(x=>x.d===n);if(!d)return;const op=isOp
       ${files.some(x=>/village/.test(x.f))?`<div class="note"><b>Printing tip:</b> A4 on 250 g card, scaled to <b>105%</b>. Colour it in while the sheet is still flat, then cut, score and glue.</div>`:""}
       ${files.some(x=>/wrapping/.test(x.f))?`<div class="note"><b>Printing tip:</b> choose borderless printing if your printer has it, so the pattern runs edge to edge.</div>`:""}
       ${d.links?`<div class="fonts"><h3>Get the fonts</h3>${d.links.map(([n,u,l])=>`<a href="${u}" target="_blank" rel="noopener">${n}<span>${l} ↗</span></a>`).join("")}<p class="hint" style="margin-top:8px">★ Free for personal use only. Buy the licence from the designer before using it for anything you sell or for a client.</p></div>`:""}
+      ${SITE.buycoffee?`<a class="bcbtn" href="${SITE.buycoffee}" target="_blank" rel="noopener"><img src="https://buycoffee.to/static/img/share/share-button-white--en.png" alt="Buy a coffee at buycoffee.to" width="282" height="63"></a>`:""}
     </div>`;
     // palette files are made right here from the door's colours, so they never need uploading
     files.forEach((x,i)=>{if(x.k!=="palette")return;palZip(d).then(z=>{const el=$("f"+i);if(!el)return;
@@ -254,7 +267,7 @@ document.addEventListener("click",e=>{const h=e.target.closest("[data-hex]");if(
 addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 
 if(PREVIEW)$("pv").hidden=false;
-if(SITE.buycoffee){$("coffee").href=SITE.buycoffee;$("coffee").hidden=false}
+if(SITE.buycoffee){const u=SITE.buycoffee.replace(/\/$/,"");$("cups").innerHTML=[["small","10 zł","Small"],["medium","20 zł","Medium"],["large","35 zł","Large"]].map(([s,p,n])=>`<a href="${u}?coffeeSize=${s}" target="_blank" rel="noopener" title="Buy a coffee for ${p}"><img src="https://buycoffee.to/static/img/icons/coffee-${s}.svg" alt=""><b>${p}</b><small>${n}</small></a>`).join("");$("coffee").hidden=false}
 grid();strip();
 let lastL=lastOpen()?.d;setInterval(()=>{strip();const l=lastOpen()?.d;if(l!==lastL){lastL=l;grid()}},1000);
 const m=location.hash.match(/door-(\d+)/);if(m)open(+m[1]);
