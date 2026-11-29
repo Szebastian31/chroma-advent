@@ -171,11 +171,13 @@ const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const dayLabel=d=>`${WD[new Date(Date.UTC(2026,11,d,12)).getUTCDay()]} ${d} Dec`;
 const KIND={"Calendar":"#6E6A8E","Painted Words":"#8A5A2B","Paper Village":"#2F5A45","Font Pairings":"#A8813A","Texture Pack":"#5D7180","Colour of 2027":"#2A4FBF","Printables":"#9C2F38","Hue Test":"#C2453A"};
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
-const exists={};
-async function has(path){if(path in exists)return exists[path];
-  try{const r=await fetch(path,{method:"HEAD",cache:"no-store"});exists[path]=r.ok&&!/text\/html/.test(r.headers.get("content-type")||"")}catch(e){exists[path]=false}return exists[path]}
-const fpath=(d,f)=>`files/${pad(d.d)}/${f}`;
-const icon=f=>/\.pdf$/.test(f)?"✂︎":/textures|wrapping/.test(f)?"◈":/calendar/.test(f)?"▦":"▯";
+// door.sh uploads the files to a GitHub release and writes files/NN.json: {"wallpapers":{"url":…,"size":…}, …}
+const MAN={};
+async function manifest(d){const k=pad(d.d);if(k in MAN)return MAN[k];
+  try{const r=await fetch(`files/${k}.json`,{cache:"no-store"});MAN[k]=r.ok&&/json/.test(r.headers.get("content-type")||"")?await r.json():{}}catch(e){MAN[k]={}}return MAN[k]}
+const slot=f=>f.replace(/\.[a-z0-9]+$/i,"");
+const mb=b=>b>=1048576?`${(b/1048576).toFixed(b>=1e8?0:1)} MB`:`${Math.max(1,Math.round(b/1024))} KB`;
+const icon=f=>/palette/.test(f)?"◉":/village|tags/.test(f)?"✂︎":/textures|wrapping/.test(f)?"◈":/calendar/.test(f)?"▦":"▯";
 
 function lastOpen(){let o=null;for(const d of DOORS)if(isOpen(d))o=d;return o}
 function nextDoor(){return DOORS.find(d=>!isOpen(d))}
@@ -206,19 +208,19 @@ async function open(n){const d=DOORS.find(x=>x.d===n);if(!d)return;const op=isOp
   if(!op){sh.innerHTML=`${head}<div class="sbody" style="padding-top:34px"><div class="kick">Door ${pad(d.d)} · ${dayLabel(d.d)}</div>
     <div class="lockmsg"><b>Still closed</b>Opens ${dayLabel(d.d)}<br>${at(d.d)}<br><span class="hint">in ${fmt(openAt(d.d)-now())}</span></div></div>`}
   else{
-    const files=(d.files||[]).map(([lab,f,desc])=>({lab,f,desc,p:fpath(d,f)}));
+    const files=(d.files||[]).map(([lab,f,desc,opt])=>({lab,f,desc,opt,k:slot(f)}));
     sh.innerHTML=`${head}<div class="sw">${d.pal.map(c=>`<button data-hex="${c}" style="background:${c};color:${lum(c)>.45?"#1F2840":"#fff"}" aria-label="Copy ${c}"><span>${c}</span></button>`).join("")}</div>
     <div class="sbody"><div class="kick">Door ${pad(d.d)} · ${dayLabel(d.d)} · ${d.kind}</div><h2 id="st">${d.title}</h2>${d.sub?`<p class="sub">${d.sub}</p>`:""}
       <div class="hex">${d.pal.map(c=>`<button data-hex="${c}"><i style="background:${c}"></i>${c}</button>`).join("")}</div><p class="hint">Tap a colour to copy its HEX code.</p>
       <div class="files">${d.play?`<a class="file play" href="${SITE.hueTest}" target="_blank" rel="noopener"><span class="ic">◐</span><div><b>Play Hue Test</b><small>Three colour games and a Christmas sketchbook. Best on a phone, with family.</small></div><span class="go">PLAY →</span></a>`:""}
-        ${files.map((x,i)=>`<div class="file soon" id="f${i}"><span class="ic">${icon(x.f)}</span><div><b>${x.lab}</b><small>${x.desc||""}</small></div><span class="go">Uploading soon</span></div>`).join("")}</div>
+        ${files.map((x,i)=>`<div class="file soon" id="f${i}"${x.opt?" hidden":""}><span class="ic">${icon(x.f)}</span><div><b>${x.lab}</b><small>${x.desc||""}</small></div><span class="go">Uploading soon</span></div>`).join("")}</div>
       ${d.vote?`<div class="note"><b>Have your say.</b> ${d.vote}${SITE.threads?` <a href="${SITE.threads}" target="_blank" rel="noopener">Go to Threads →</a>`:""}</div>`:""}
-      ${files.some(x=>/village\.pdf/.test(x.f))?`<div class="note"><b>Printing tip:</b> A4 on 250 g card, scaled to <b>105%</b>. Colour it in while the sheet is still flat, then cut, score and glue.</div>`:""}
+      ${files.some(x=>/village/.test(x.f))?`<div class="note"><b>Printing tip:</b> A4 on 250 g card, scaled to <b>105%</b>. Colour it in while the sheet is still flat, then cut, score and glue.</div>`:""}
       ${files.some(x=>/wrapping/.test(x.f))?`<div class="note"><b>Printing tip:</b> choose borderless printing if your printer has it, so the pattern runs edge to edge.</div>`:""}
       ${d.links?`<div class="fonts"><h3>Get the fonts</h3>${d.links.map(([n,u,l])=>`<a href="${u}" target="_blank" rel="noopener">${n}<span>${l} ↗</span></a>`).join("")}<p class="hint" style="margin-top:8px">★ Free for personal use only. Buy the licence from the designer before using it for anything you sell or for a client.</p></div>`:""}
     </div>`;
-    files.forEach(async(x,i)=>{if(await has(x.p)){const el=$("f"+i);if(!el)return;
-      el.outerHTML=`<a class="file" href="${x.p}" download><span class="ic">${icon(x.f)}</span><div><b>${x.lab}</b><small>${x.desc||""}</small></div><span class="go">DOWNLOAD ↓</span></a>`}});
+    manifest(d).then(m=>files.forEach((x,i)=>{const u=m[x.k],el=$("f"+i);if(!u||!el)return;const ext=(u.url.match(/\.([a-z0-9]+)$/i)||[,""])[1].toUpperCase();
+      el.outerHTML=`<a class="file" href="${u.url}"><span class="ic">${icon(x.f)}</span><div><b>${x.lab}</b><small>${x.desc||""}${u.size?` · ${ext} · ${mb(u.size)}`:""}</small></div><span class="go">DOWNLOAD ↓</span></a>`}));
   }
   $("scrim").classList.add("on");sh.classList.add("on");try{history.replaceState(null,"",`#door-${pad(d.d)}`)}catch(e){}$("sx").focus()}
 function close(){$("scrim").classList.remove("on");$("sheet").classList.remove("on");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
