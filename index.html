@@ -156,6 +156,7 @@ footer .terms{max-width:520px;margin:0 auto 18px}
 <div class="toast" id="toast"></div>
 
 <script src="doors.js"></script>
+<script src="palette.js"></script>
 <script>
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0");
 const Q=new URLSearchParams(window.TESTQ||location.search),PREVIEW=Q.has("preview");
@@ -219,7 +220,10 @@ async function open(n){const d=DOORS.find(x=>x.d===n);if(!d)return;const op=isOp
       ${files.some(x=>/wrapping/.test(x.f))?`<div class="note"><b>Printing tip:</b> choose borderless printing if your printer has it, so the pattern runs edge to edge.</div>`:""}
       ${d.links?`<div class="fonts"><h3>Get the fonts</h3>${d.links.map(([n,u,l])=>`<a href="${u}" target="_blank" rel="noopener">${n}<span>${l} ↗</span></a>`).join("")}<p class="hint" style="margin-top:8px">★ Free for personal use only. Buy the licence from the designer before using it for anything you sell or for a client.</p></div>`:""}
     </div>`;
-    manifest(d).then(m=>files.forEach((x,i)=>{const u=m[x.k],el=$("f"+i);if(!u||!el)return;const ext=(u.url.match(/\.([a-z0-9]+)$/i)||[,""])[1].toUpperCase();
+    // palette files are made right here from the door's colours, so they never need uploading
+    files.forEach((x,i)=>{if(x.k!=="palette")return;palZip(d).then(z=>{const el=$("f"+i);if(!el)return;
+      el.outerHTML=`<a class="file" href="${URL.createObjectURL(z)}" download="ChromaAdvent_Door${pad(d.d)}_${palSlug(d.title)}_Palette.zip"><span class="ic">${icon(x.f)}</span><div><b>${x.lab}</b><small>${x.desc||""} · ZIP · ${mb(z.size)}</small></div><span class="go">DOWNLOAD ↓</span></a>`})});
+    manifest(d).then(m=>files.forEach((x,i)=>{const u=m[x.k],el=$("f"+i);if(!u||!el||x.k==="palette")return;const ext=(u.url.match(/\.([a-z0-9]+)$/i)||[,""])[1].toUpperCase();
       el.outerHTML=`<a class="file" href="${u.url}"><span class="ic">${icon(x.f)}</span><div><b>${x.lab}</b><small>${x.desc||""}${u.size?` · ${ext} · ${mb(u.size)}`:""}</small></div><span class="go">DOWNLOAD ↓</span></a>`}));
   }
   $("scrim").classList.add("on");sh.classList.add("on");try{history.replaceState(null,"",`#door-${pad(d.d)}`)}catch(e){}$("sx").focus()}

@@ -10,9 +10,9 @@ const SITE = {
   hueTest: "https://szebastian31.github.io/hue-test/"
 };
 
-// [button, slot file, description, optional]. Optional files only appear once uploaded.
+// [button, slot file, description]
 const WP  = ["Wallpapers", "wallpapers.zip", "Aurora, Fluted Glass and Frost · phone, tablet and desktop"];
-const PAL = ["Palette files", "palette.zip", "Procreate .swatches + Adobe .ase", true];
+const PAL = ["Palette files", "palette.zip", "Procreate .swatches + Adobe .ase + HEX list"];   // made by the page, no upload
 const VIL = [["Line art to colour in", "village-lineart.pdf", "A4 · print at 105%"], ["Painted", "village-painted.pdf", "A4 · print at 105%"]];
 const PW  = [WP, PAL];
 
@@ -28,7 +28,7 @@ const DOORS = [
  {d:5,  kind:"Painted Words", title:"Jingle Bells", sub:"Wierusz-Kowalski, Kulig", pal:["#AEADA1","#989FA6","#78613F","#432C1B","#241F19"], files:PW},
  {d:6,  kind:"Paper Village", title:"Santa's Workshop", sub:"Building 2 of 8 · Happy Mikołajki", pal:["#B0262E","#F3E9DA","#1F4A3B","#D4A84F","#3B2A24"], files:[...VIL,...PW]},
  {d:7,  kind:"Texture Pack", title:"Winter Woods", sub:"Birch Bark · Pine Branches · Frost · Snowflakes", pal:["#F6F7F4","#EEEAE1","#D3E1E9","#A9C2D2","#A9B39A","#6F8FA5","#3B7155","#1C3A2C","#1B2940","#262423"],
-  files:[["Texture pack","textures.zip","Seamless PNGs at 4000 + 2000 px · Procreate grains · palette"],WP]},
+  files:[["Texture pack","textures.zip","Seamless PNGs at 4000 + 2000 px · Procreate grains"],...PW]},
  {d:8,  kind:"Paper Village", title:"The Sugarplum Bakery", sub:"Building 3 of 8", pal:["#F7EAF1","#E3BCD3","#B47CA6","#6A3E66","#F3DDB3"], files:[...VIL,...PW]},
  {d:9,  kind:"Painted Words", title:"In the Bleak Midwinter", sub:"Monet, The Magpie, 1868–1869", pal:["#CFD3CE","#A9B1B4","#93A0B3","#646863","#393A3C"], files:PW},
  {d:10, kind:"Paper Village", title:"Snowy Log Cabin", sub:"Building 4 of 8", pal:["#F3F1EC","#CBB89D","#6F8F7E","#7D5C42","#3F2E24"], files:[...VIL,...PW]},
@@ -38,7 +38,7 @@ const DOORS = [
          ["Cinzel Decorative","https://fonts.google.com/specimen/Cinzel+Decorative","Free"],["Fraunces","https://fonts.google.com/specimen/Fraunces","Free"]]},
  {d:12, kind:"Paper Village", title:"The Reindeer Stable", sub:"Building 5 of 8", pal:["#F1E8D5","#D9BE85","#8DA399","#A27A50","#5C4331"], files:[...VIL,...PW]},
  {d:13, kind:"Texture Pack", title:"Fireside Luxe", sub:"Chunky Knit · Wool Tartan · Faux Fur · Tinsel", pal:["#F2E8D9","#E3C98F","#B8BEC6","#C99A3E","#7D6A57","#A3333A","#1F4436","#6E1E25","#1C2740","#1A0E0C"],
-  files:[["Texture pack","textures.zip","Seamless PNGs at 4000 + 2000 px · Procreate grains · palette"],WP]},
+  files:[["Texture pack","textures.zip","Seamless PNGs at 4000 + 2000 px · Procreate grains"],...PW]},
  {d:14, kind:"Paper Village", title:"The Sleepy Reindeer Inn", sub:"Building 6 of 8", pal:["#F4E3C1","#E7B565","#6B7F5E","#3D4F66","#1E2A3A"], files:[...VIL,...PW]},
  {d:15, kind:"Colour of 2027", title:"Home Alone", sub:"Vote 1 · twelve colours", vote:"Comment the numbers of your two favourites under today's Threads post.", pal:["#E5E1DA","#BCA68D","#69595D","#922D2D","#28473D","#572A26"], files:PW},
  {d:16, kind:"Painted Words", title:"Good King Wenceslas", sub:"Avercamp, Winter Landscape with Ice Skaters, c. 1608", pal:["#DBD6BB","#836E48","#515D4B","#434030","#25221A"], files:PW},
@@ -48,7 +48,7 @@ const DOORS = [
  {d:20, kind:"Paper Village", title:"Village Friends", sub:"Part 8 of 8 · the friends who live in the village", pal:["#F7F4EE","#E3B04B","#6E8FAF","#2E5E4E","#C9302C"], files:[...VIL,...PW]},
  {d:21, kind:"Colour of 2027", title:"Longest Night", sub:"The final vote · three finalists", vote:"Vote in the poll in the first reply to today's Threads post. It's open for 24 hours.", pal:["#F2E6B8","#C9D3E8","#3B4F7A","#1C2B4A","#0B1426"], files:PW},
  {d:22, kind:"Printables", title:"Noël Atelier", sub:"Six wrapping papers, one family", pal:["#F3EAD7","#E6B3A6","#D9BE86","#8FA897","#9C2F38","#1E4436","#1F2840"],
-  files:[["Wrapping papers","wrapping-paper.zip","6 papers · A4 + A3 vector PDF · SVG + PNG tiles · palette"],WP]},
+  files:[["Wrapping papers","wrapping-paper.zip","6 papers · A4 + A3 vector PDF · SVG + PNG tiles"],...PW]},
  {d:23, kind:"Printables", title:"Gift Tags", sub:"Kraft & Ribbon · eight tags to match the wrapping paper", pal:["#F4EBDD","#C9A77C","#7D8F69","#6B4F36","#2B2A33"], files:[["Gift tags","gift-tags.pdf","One A4 sheet · 8 tags · 300 dpi"],...PW]},
  {d:24, kind:"Painted Words", title:"O Holy Night", sub:"Correggio, Holy Night, c. 1528–1530", pal:["#DBB161","#B57533","#68592F","#853514","#643614"], files:PW},
  {d:25, kind:"Hue Test", title:"Hue Test", sub:"Merry Christmas · three colour games, a sketchbook and the Sugared Rose palette", play:true, pal:["#D89C8C","#DC8282","#B28F87","#5B7884","#705250","#4F4859"], files:PW},

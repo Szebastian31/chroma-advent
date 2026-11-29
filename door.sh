@@ -12,12 +12,12 @@ REPO=$(gh repo view --json nameWithOwner -q .nameWithOwner)
 
 # slot:Name used in the file people download
 case $((10#$N)) in
-  1) SLOTS="calendar:Calendar wallpapers:Wallpapers palette:Palette" ;;
-  3|6|8|10|12|14|17|20) SLOTS="village-lineart:VillageLineArt village-painted:VillagePainted wallpapers:Wallpapers palette:Palette" ;;
+  1) SLOTS="calendar:Calendar wallpapers:Wallpapers" ;;
+  3|6|8|10|12|14|17|20) SLOTS="village-lineart:VillageLineArt village-painted:VillagePainted wallpapers:Wallpapers" ;;
   7|13) SLOTS="textures:Textures wallpapers:Wallpapers" ;;
   22) SLOTS="wrapping-paper:WrappingPapers wallpapers:Wallpapers" ;;
-  23) SLOTS="gift-tags:GiftTags wallpapers:Wallpapers palette:Palette" ;;
-  *) SLOTS="wallpapers:Wallpapers palette:Palette" ;;
+  23) SLOTS="gift-tags:GiftTags wallpapers:Wallpapers" ;;
+  *) SLOTS="wallpapers:Wallpapers" ;;
 esac
 
 gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Door $N" --notes "Chroma Advent · Door $N" --latest=false >/dev/null
