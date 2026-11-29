@@ -1,0 +1,50 @@
+/* Chroma Advent downloads · the only file you edit.
+   Each door opens at 10:30 Gliwice time (CET) on its day: 4:30 in New York, 18:30 in Kyoto.
+   Put a door's files in files/NN/ with the names below. A button stays greyed out
+   ("Uploading soon") until that file is actually in the repo, so a missing file never breaks. */
+
+const SITE = {
+  opensAt: "10:30",            // Gliwice time (CET)
+  buycoffee: "",               // e.g. "https://buycoffee.to/szebastian" · leave empty to hide the coffee button
+  threads: "",                 // e.g. "https://www.threads.com/@szebastian" · used on the vote doors
+  hueTest: "https://szebastian31.github.io/hue-test/"
+};
+
+const WP = ["Wallpapers", "wallpapers.zip", "iPhone, iPhone Duo, OPPO, Android and desktop sizes"];
+
+const DOORS = [
+ {d:1,  kind:"Calendar", title:"December · Lilac Dawn", pal:["#F6F1F0","#E3D3DA","#B3A6C4","#6E6A8E","#2E3048"],
+  files:[["December calendar wallpapers","calendar.zip","Every screen size"],["The Paper Village · start here","village.pdf","A4 · print at 105%"],WP]},
+ {d:2,  kind:"Painted Words", title:"Deck the Halls", sub:"Bruegel, Hunters in the Snow", pal:["#E3D9BF","#A39979","#5E6B52","#7B480F","#161715"], files:[WP]},
+ {d:3,  kind:"Paper Village", title:"Gingerbread Cottage", pal:["#FAF1E4","#EBCB9F","#C98A4B","#8A5129","#4A2E1C"], files:[["Printable house","village.pdf","A4 · 2 sheets · print at 105%"],WP]},
+ {d:4,  kind:"Font Pairings", title:"Type & Tinsel", sub:"Three pairings, sophisticated with a twist", pal:["#F6F3EC","#E2D6BE","#C7B07A","#8C8C8F","#2F3036"], files:[WP],
+  links:[["Birds of Paradise","https://www.dafont.com/birds-of-paradise.font","★ personal use free"],["Brice Bold Condensed","https://www.behance.net/gallery/91092987/Brice-Font-Family","★ personal use free"],
+         ["Abril Fatface","https://fonts.google.com/specimen/Abril+Fatface","Free"],["Work Sans","https://fonts.google.com/specimen/Work+Sans","Free"],
+         ["Kage","https://www.dafont.com/kage.font","★ personal use free"],["Nickainley","https://www.fontsquirrel.com/fonts/nickainley","Free"]]},
+ {d:5,  kind:"Painted Words", title:"Jingle Bells", sub:"Wierusz-Kowalski, Kulig", pal:["#AEADA1","#989FA6","#78613F","#432C1B","#241F19"], files:[WP]},
+ {d:6,  kind:"Paper Village", title:"Santa's Workshop", sub:"Mikołajki", pal:["#B0262E","#F3E9DA","#1F4A3B","#D4A84F","#3B2A24"], files:[["Printable house","village.pdf","A4 · print at 105%"],WP]},
+ {d:7,  kind:"Texture Pack", title:"Winter Woods", sub:"Birch Bark · Pine Branches · Frost · Snowflakes", pal:["#F6F7F4","#EEEAE1","#D3E1E9","#A9C2D2","#A9B39A","#6F8FA5","#3B7155","#1C3A2C","#1B2940","#262423"],
+  files:[["Texture pack","textures.zip","Seamless PNGs + Procreate and Adobe files"],WP]},
+ {d:8,  kind:"Paper Village", title:"The Sugarplum Bakery", pal:["#F7EAF1","#E3BCD3","#B47CA6","#6A3E66","#F3DDB3"], files:[["Printable house","village.pdf","A4 · print at 105%"],WP]},
+ {d:9,  kind:"Painted Words", title:"In the Bleak Midwinter", sub:"Monet, The Magpie", pal:["#CFD3CE","#A9B1B4","#93A0B3","#646863","#393A3C"], files:[WP]},
+ {d:10, kind:"Paper Village", title:"Snowy Log Cabin", pal:["#F3F1EC","#CBB89D","#6F8F7E","#7D5C42","#3F2E24"], files:[["Printable house","village.pdf","A4 · print at 105%"],WP]},
+ {d:11, kind:"Font Pairings", title:"Serif & Snow", sub:"Three more pairings", pal:["#FAF8F4","#E6E9EE","#B7C2CF","#41536A","#1B2433"], files:[WP],
+  links:[["Cinzel Decorative","https://fonts.google.com/specimen/Cinzel+Decorative","Free"],["Fraunces","https://fonts.google.com/specimen/Fraunces","Free"]]},
+ {d:12, kind:"Paper Village", title:"The Reindeer Stable", pal:["#F1E8D5","#D9BE85","#8DA399","#A27A50","#5C4331"], files:[["Printable house","village.pdf","A4 · print at 105%"],WP]},
+ {d:13, kind:"Texture Pack", title:"Fireside Luxe", sub:"Chunky Knit · Wool Tartan · Faux Fur · Tinsel", pal:["#F2E8D9","#E3C98F","#B8BEC6","#C99A3E","#7D6A57","#A3333A","#1F4436","#6E1E25","#1C2740","#1A0E0C"],
+  files:[["Texture pack","textures.zip","Seamless PNGs + Procreate and Adobe files"],WP]},
+ {d:14, kind:"Paper Village", title:"The Sleepy Reindeer Inn", pal:["#F4E3C1","#E7B565","#6B7F5E","#3D4F66","#1E2A3A"], files:[["Printable house","village.pdf","A4 · print at 105%"],WP]},
+ {d:15, kind:"Colour of 2027", title:"Home Alone", sub:"Vote 1 · twelve colours", vote:"Vote in the comments under today's Threads post.", pal:["#E5E1DA","#BCA68D","#69595D","#922D2D","#28473D","#572A26"], files:[WP]},
+ {d:16, kind:"Painted Words", title:"Good King Wenceslas", sub:"Avercamp, Ice Skaters", pal:["#DBD6BB","#836E48","#515D4B","#434030","#25221A"], files:[WP]},
+ {d:17, kind:"Paper Village", title:"The Midnight Clock Tower", pal:["#F1E9DA","#C9A04E","#7D6A94","#3E2B4F","#1C1426"], files:[["Printable house","village.pdf","A4 · print at 105%"],WP]},
+ {d:18, kind:"Colour of 2027", title:"Toffee & Tweed", sub:"Vote 2 · seven left", vote:"Vote in the comments under today's Threads post.", pal:["#B69F8F","#AE8279","#4D636C","#5B4228","#772416","#2B2B1E"], files:[WP]},
+ {d:19, kind:"Painted Words", title:"Silent Night", sub:"Friedrich, Winter Landscape with Church", pal:["#E1E0D2","#B29A76","#647273","#304242","#1E1F11"], files:[WP]},
+ {d:20, kind:"Paper Village", title:"Village Friends", sub:"Everyone who fills the streets", pal:["#F7F4EE","#E3B04B","#6E8FAF","#2E5E4E","#C9302C"], files:[["Printable friends","village.pdf","A4 · print at 105%"],WP]},
+ {d:21, kind:"Colour of 2027", title:"Longest Night", sub:"The final vote · three finalists", vote:"Vote in the poll on today's Threads post.", pal:["#F2E6B8","#C9D3E8","#3B4F7A","#1C2B4A","#0B1426"], files:[WP]},
+ {d:22, kind:"Printables", title:"Noël Atelier", sub:"Six wrapping papers, one family", pal:["#F3EAD7","#E6B3A6","#D9BE86","#8FA897","#9C2F38","#1E4436","#1F2840"],
+  files:[["Wrapping paper","wrapping-paper.zip","6 papers · A4 + A3 vector PDF, SVG + PNG tiles"],WP]},
+ {d:23, kind:"Printables", title:"Gift Tags", sub:"Eight tags per A4", pal:["#F4EBDD","#C9A77C","#7D8F69","#6B4F36","#2B2A33"], files:[["Gift tags","gift-tags.pdf","A4 · 8 per sheet"],WP]},
+ {d:24, kind:"Painted Words", title:"O Holy Night", sub:"Correggio, Holy Night · Wigilia", pal:["#DBB161","#B57533","#68592F","#853514","#643614"], files:[WP]},
+ {d:25, kind:"Hue Test", title:"Hue Test", sub:"Christmas Day · three colour games and a sketchbook", play:true, pal:["#D89C8C","#DC8282","#B28F87","#5B7884","#705250","#4F4859"], files:[WP]},
+ {d:26, kind:"Colour of 2027", title:"The Reveal", sub:"Your Colour of 2027", pal:["#F4F1EA","#D9D4C7","#B5B0A5","#5F5B55","#C9A15A"], files:[WP]}
+];
