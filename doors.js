@@ -8,7 +8,7 @@ const SITE = {
   buycoffee: "",               // e.g. "https://buycoffee.to/yourname" · leave empty to hide the coffee button
   threads: "",                 // e.g. "https://www.threads.com/@yourname" · used on the vote doors
   hueTest: "https://szebastian31.github.io/hue-test/",
-  covers: "1"                  // covers.sh updates this by itself
+  covers: "1795946445"                  // covers.sh updates this by itself
 };
 
 // [button, slot file, description]
