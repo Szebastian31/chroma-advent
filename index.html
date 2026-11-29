@@ -49,7 +49,7 @@ h1 em{font-style:italic;color:var(--cran)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(min-width:620px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
 @media(min-width:980px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.door{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;text-align:left;isolation:isolate;
+.door{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;text-align:left;isolation:isolate;
   opacity:0;transform:translateY(14px);animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 .door.locked{background:var(--paper);box-shadow:0 0 0 1px var(--line)}
@@ -70,6 +70,21 @@ h1 em{font-style:italic;color:var(--cran)}
 .door.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--cran),0 18px 36px -18px rgba(156,47,56,.6)}
 .door.today .chip{background:var(--cran);color:#fff}
 .door.next .dt{color:var(--cran)}
+/* closed-door slide as the cover: full colour once open, greyed with a lock until then */
+.door .cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s,filter .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.door.has .cv{opacity:1}
+.door.open.has .bands{display:none}
+.door.open.has:hover .cv{transform:scale(1.035)}
+.door .shade,.door .lock{display:none}
+.door.locked.has::before,.door.locked.has::after,.door.locked.has .n,.door.locked.has .knob,.door.locked.has .dt{display:none}
+.door.locked.has .cv{filter:grayscale(1) contrast(.82) brightness(1.06)}
+.door.locked.has .shade{display:block;position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,241,231,.38),rgba(120,124,132,.42))}
+.door.locked.has .lock{display:inline-flex;align-items:center;gap:6px;position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;padding:6px 10px;border-radius:99px;background:rgba(251,248,241,.94);font:600 10.5px/1 var(--sans);letter-spacing:.06em;color:var(--ink);box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
+.door.locked.has .lock svg{width:11px;height:11px;fill:var(--ink);stroke:var(--ink)}
+.door.locked.next.has .lock{background:var(--cran);color:#fff}
+.door.locked.next.has .lock svg{fill:#fff;stroke:#fff}
+.door.locked.has:hover .cv{filter:grayscale(.75) contrast(.88) brightness(1.04)}
+.door.open.has .veil{padding-top:46px}
 
 /* sheet */
 .scrim{position:fixed;inset:0;background:rgba(24,28,40,.36);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
@@ -162,6 +177,7 @@ const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0");
 const Q=new URLSearchParams(window.TESTQ||location.search),PREVIEW=Q.has("preview");
 // Gliwice is on CET (UTC+1) all December, so 10:30 there is 09:30 UTC
 const [OH,OM]=SITE.opensAt.split(":").map(Number);
+const COVERV=SITE.covers?`?v=${SITE.covers}`:"";
 const openAt=d=>Date.UTC(2026,11,d,OH-1,OM,0);
 // visitors outside CET also see the opening time in their own clock
 const hm=(t,tz)=>new Date(t).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",...(tz?{timeZone:tz}:{})});
@@ -185,10 +201,13 @@ function nextDoor(){return DOORS.find(d=>!isOpen(d))}
 
 function grid(){
   const L=lastOpen(),N=nextDoor();
+  // covers/NN.jpg is the door's closed-door slide; the card falls back to the drawn door until one is uploaded
+  const cover=d=>`<img class="cv" src="covers/${pad(d.d)}.jpg${COVERV}" alt="" decoding="async" onload="this.parentNode.classList.add('has')" onerror="this.remove()">`;
   $("grid").innerHTML=DOORS.map((d,i)=>{const op=isOpen(d),today=L&&L.d===d.d&&!PREVIEW,next=N&&N.d===d.d;
     const st=`style="animation-delay:${i*28}ms"`;
-    if(!op)return`<button class="door locked${next?" next":""}" ${st} data-d="${d.d}" aria-label="Door ${d.d}, opens ${dayLabel(d.d)} at ${at(d.d)}"><span class="n">${pad(d.d)}</span><span class="knob"></span><span class="dt">${next?"Opens next":dayLabel(d.d)}</span></button>`;
-    return`<button class="door open${today?" today":""}" ${st} data-d="${d.d}" aria-label="Door ${d.d}, ${d.title}"><span class="bands">${d.pal.map(c=>`<i style="background:${c}"></i>`).join("")}</span>
+    if(!op)return`<button class="door locked${next?" next":""}" ${st} data-d="${d.d}" aria-label="Door ${d.d}, opens ${dayLabel(d.d)} at ${at(d.d)}"><span class="n">${pad(d.d)}</span><span class="knob"></span><span class="dt">${next?"Opens next":dayLabel(d.d)}</span>
+      ${cover(d)}<span class="shade"></span><span class="lock"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.6"/><path d="M5.3 7V5a2.7 2.7 0 0 1 5.4 0v2" fill="none" stroke-width="1.6"/></svg>${next?"Opens next · ":""}${dayLabel(d.d)}</span></button>`;
+    return`<button class="door open${today?" today":""}" ${st} data-d="${d.d}" aria-label="Door ${d.d}, ${d.title}"><span class="bands">${d.pal.map(c=>`<i style="background:${c}"></i>`).join("")}</span>${cover(d)}
       <span class="chip">${today?"Today · ":""}${pad(d.d)}</span><span class="veil"><b>${d.title}</b><span>${d.kind}</span></span></button>`}).join("");
   $("legend").innerHTML=Object.entries(KIND).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join("");
 }
