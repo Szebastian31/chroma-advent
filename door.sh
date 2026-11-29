@@ -13,7 +13,7 @@ REPO=$(gh repo view --json nameWithOwner -q .nameWithOwner)
 # slot:Name used in the file people download
 case $((10#$N)) in
   1) SLOTS="calendar:Calendar wallpapers:Wallpapers" ;;
-  3|6|8|10|12|14|17|20) SLOTS="village-lineart:VillageLineArt village-painted:VillagePainted wallpapers:Wallpapers" ;;
+  3|6|8|10|12|14|17|20) SLOTS="village-lineart:VillageLineArt wallpapers:Wallpapers" ;;
   7|13) SLOTS="textures:Textures wallpapers:Wallpapers" ;;
   22) SLOTS="wrapping-paper:WrappingPapers wallpapers:Wallpapers" ;;
   23) SLOTS="gift-tags:GiftTags wallpapers:Wallpapers" ;;

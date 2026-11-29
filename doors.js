@@ -14,7 +14,7 @@ const SITE = {
 // [button, slot file, description]
 const WP  = ["Wallpapers", "wallpapers.zip", "Aurora, Fluted Glass and Frost · phone, tablet and desktop"];
 const PAL = ["Palette files", "palette.zip", "Procreate .swatches + Adobe .ase + HEX list"];   // made by the page, no upload
-const VIL = [["Line art to colour in", "village-lineart.pdf", "A4 · print at 105%"], ["Painted", "village-painted.pdf", "A4 · print at 105%"]];
+const VIL = [["Line art to colour in", "village-lineart.pdf", "A4 · print at 105%"]];
 const PW  = [WP, PAL];
 
 const DOORS = [

@@ -95,6 +95,16 @@ h1 em{font-style:italic;color:var(--cran)}
   .sheet.on{transform:translate(-50%,-50%);opacity:1}}
 .sheet.on{transform:translate(-50%,0)}
 @media(min-width:700px){.sheet.on{transform:translate(-50%,-50%)}}
+/* a closed sheet must never catch clicks: it used to sit invisible over the grid on desktop */
+.sheet{visibility:hidden;pointer-events:none;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s linear .38s;overscroll-behavior:contain}
+.sheet.on{visibility:visible;pointer-events:auto;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s}
+body.lock{overflow:hidden}
+/* opening: the palette rises in, one colour after another */
+.sheet.on .sw button{animation:bar .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bar{from{transform:scaleY(0);transform-origin:top}to{transform:scaleY(1);transform-origin:top}}
+.sheet.on .sbody{animation:fadeup .5s .12s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.door.open:active{transform:scale(.98)}
 .sw{display:flex;height:150px}
 .sw button{flex:1;position:relative;transition:flex .3s}
 .sw button:hover{flex:1.5}
@@ -241,7 +251,7 @@ async function open(n){const d=DOORS.find(x=>x.d===n);if(!d)return;const op=isOp
     <div class="lockmsg"><b>Still closed</b>Opens ${dayLabel(d.d)}<br>${at(d.d)}<br><span class="hint">in ${fmt(openAt(d.d)-now())}</span></div></div>`}
   else{
     const files=(d.files||[]).map(([lab,f,desc,opt])=>({lab,f,desc,opt,k:slot(f)}));
-    sh.innerHTML=`${head}<div class="sw">${d.pal.map(c=>`<button data-hex="${c}" style="background:${c};color:${lum(c)>.45?"#1F2840":"#fff"}" aria-label="Copy ${c}"><span>${c}</span></button>`).join("")}</div>
+    sh.innerHTML=`${head}<div class="sw">${d.pal.map((c,j)=>`<button data-hex="${c}" style="animation-delay:${j*45}ms;background:${c};color:${lum(c)>.45?"#1F2840":"#fff"}" aria-label="Copy ${c}"><span>${c}</span></button>`).join("")}</div>
     <div class="sbody"><div class="kick">Door ${pad(d.d)} · ${dayLabel(d.d)} · ${d.kind}</div><h2 id="st">${d.title}</h2>${d.sub?`<p class="sub">${d.sub}</p>`:""}
       <div class="hex">${d.pal.map(c=>`<button data-hex="${c}"><i style="background:${c}"></i>${c}</button>`).join("")}</div><p class="hint">Tap a colour to copy its HEX code.</p>
       <div class="files">${d.play?`<a class="file play" href="${SITE.hueTest}" target="_blank" rel="noopener"><span class="ic">◐</span><div><b>Play Hue Test</b><small>Three colour games and a Christmas sketchbook. Best on a phone, with family.</small></div><span class="go">PLAY →</span></a>`:""}
@@ -258,8 +268,8 @@ async function open(n){const d=DOORS.find(x=>x.d===n);if(!d)return;const op=isOp
     manifest(d).then(m=>files.forEach((x,i)=>{const u=m[x.k],el=$("f"+i);if(!u||!el||x.k==="palette")return;const ext=(u.url.match(/\.([a-z0-9]+)$/i)||[,""])[1].toUpperCase();
       el.outerHTML=`<a class="file" href="${u.url}"><span class="ic">${icon(x.f)}</span><div><b>${x.lab}</b><small>${x.desc||""}${u.size?` · ${ext} · ${mb(u.size)}`:""}</small></div><span class="go">DOWNLOAD ↓</span></a>`}));
   }
-  $("scrim").classList.add("on");sh.classList.add("on");try{history.replaceState(null,"",`#door-${pad(d.d)}`)}catch(e){}$("sx").focus()}
-function close(){$("scrim").classList.remove("on");$("sheet").classList.remove("on");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+  $("scrim").classList.add("on");sh.scrollTop=0;sh.classList.add("on");document.body.classList.add("lock");try{history.replaceState(null,"",`#door-${pad(d.d)}`)}catch(e){}$("sx").focus()}
+function close(){$("scrim").classList.remove("on");$("sheet").classList.remove("on");document.body.classList.remove("lock");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 
 document.addEventListener("click",e=>{const h=e.target.closest("[data-hex]");if(h)return copy(h.dataset.hex);
   if(e.target.closest("#sx")||e.target.id==="scrim")return close();
