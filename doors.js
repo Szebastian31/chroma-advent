@@ -7,6 +7,7 @@ const SITE = {
   opensAt: "10:30",            // Gliwice time (CET)
   buycoffee: "https://buycoffee.to/szebastian",   // leave empty to hide the coffee buttons
   threads: "",                 // e.g. "https://www.threads.com/@yourname" · used on the vote doors
+  poll: "https://script.google.com/macros/s/AKfycbyr3fhfCDMUMTC41r9l-PIX-Qv_WJAkmQxgHElBPUcK4tk3bQ9oymVDjcEp1SlwSJ7vuA/exec",                   // the vote counter URL from Google Apps Script · empty = vote on Threads instead
   hueTest: "https://szebastian31.github.io/hue-test/",
   covers: "1"                  // covers.sh updates this by itself
 };
@@ -41,13 +42,13 @@ const DOORS = [
  {d:13, kind:"Texture Pack", title:"Fireside Luxe", sub:"Chunky Knit · Wool Tartan · Faux Fur · Tinsel", pal:["#F2E8D9","#E3C98F","#B8BEC6","#C99A3E","#7D6A57","#A3333A","#1F4436","#6E1E25","#1C2740","#1A0E0C"],
   files:[["Texture pack","textures.zip","Seamless PNGs at 4000 + 2000 px · Procreate grains"],...PW]},
  {d:14, kind:"Paper Village", title:"The Sleepy Reindeer Inn", sub:"Building 6 of 8", pal:["#F4E3C1","#E7B565","#6B7F5E","#3D4F66","#1E2A3A"], files:[...VIL,...PW]},
- {d:15, kind:"Colour of 2027", title:"Home Alone", sub:"Vote 1 · twelve colours", vote:"Comment the numbers of your two favourites under today's Threads post.", pal:["#E5E1DA","#BCA68D","#69595D","#922D2D","#28473D","#572A26"], files:PW},
+ {d:15, kind:"Colour of 2027", title:"Home Alone", sub:"Vote 1 · twelve colours", poll:"r1", vote:"Comment the numbers of your two favourites under today's Threads post.", pal:["#E5E1DA","#BCA68D","#69595D","#922D2D","#28473D","#572A26"], files:PW},
  {d:16, kind:"Painted Words", title:"Good King Wenceslas", sub:"Avercamp, Winter Landscape with Ice Skaters, c. 1608", pal:["#DBD6BB","#836E48","#515D4B","#434030","#25221A"], files:PW},
  {d:17, kind:"Paper Village", title:"The Midnight Clock Tower", sub:"Building 7 of 8", pal:["#F1E9DA","#C9A04E","#7D6A94","#3E2B4F","#1C1426"], files:[...VIL,...PW]},
- {d:18, kind:"Colour of 2027", title:"Toffee & Tweed", sub:"Vote 2 · seven left", vote:"Comment the number of your one favourite under today's Threads post.", pal:["#B69F8F","#AE8279","#4D636C","#5B4228","#772416","#2B2B1E"], files:PW},
+ {d:18, kind:"Colour of 2027", title:"Toffee & Tweed", sub:"Vote 2 · seven left", poll:"r2", vote:"Comment the number of your one favourite under today's Threads post.", pal:["#B69F8F","#AE8279","#4D636C","#5B4228","#772416","#2B2B1E"], files:PW},
  {d:19, kind:"Painted Words", title:"Silent Night", sub:"Friedrich, Winter Landscape with Church, 1811", pal:["#E1E0D2","#B29A76","#647273","#304242","#1E1F11"], files:PW},
  {d:20, kind:"Paper Village", title:"Village Friends", sub:"Part 8 of 8 · the friends who live in the village", pal:["#F7F4EE","#E3B04B","#6E8FAF","#2E5E4E","#C9302C"], files:[...VIL,...PW]},
- {d:21, kind:"Colour of 2027", title:"Longest Night", sub:"The final vote · three finalists", vote:"Vote in the poll in the first reply to today's Threads post. It's open for 24 hours.", pal:["#F2E6B8","#C9D3E8","#3B4F7A","#1C2B4A","#0B1426"], files:PW},
+ {d:21, kind:"Colour of 2027", title:"Longest Night", sub:"The final vote · three finalists", poll:"r3", vote:"Vote in the poll in the first reply to today's Threads post. It's open for 24 hours.", pal:["#F2E6B8","#C9D3E8","#3B4F7A","#1C2B4A","#0B1426"], files:PW},
  {d:22, kind:"Printables", title:"Noël Atelier", sub:"Six wrapping papers, one family", pal:["#F3EAD7","#E6B3A6","#D9BE86","#8FA897","#9C2F38","#1E4436","#1F2840"],
   files:[["Wrapping papers","wrapping-paper.zip","6 papers · A4 + A3 vector PDF · SVG + PNG tiles"],...PW]},
  {d:23, kind:"Printables", title:"Gift Tags", sub:"Kraft & Ribbon · eight tags to match the wrapping paper", pal:["#F4EBDD","#C9A77C","#7D8F69","#6B4F36","#2B2A33"], files:[["Gift tags","gift-tags.pdf","One A4 sheet · 8 tags · 300 dpi"],...PW]},

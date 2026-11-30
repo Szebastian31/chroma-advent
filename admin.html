@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chroma Advent · vote room</title>
+<style>
+:root{--bg:#F6F1E7;--paper:#FBF8F1;--ink:#1F2840;--ink2:#5B6170;--ink3:#8C909A;--line:rgba(31,40,64,.12);--gold:#C99A44;--cran:#9C2F38;--spruce:#1E4436;
+  --serif:Didot,"Bodoni 72",Georgia,serif;--sans:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.5 var(--sans);padding:32px 18px 80px}
+.wrap{max-width:760px;margin:0 auto}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+header{display:flex;align-items:flex-end;gap:16px;margin-bottom:22px}
+header div{flex:1}
+small.k{font:600 10.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--cran)}
+h1{font:400 40px/1 var(--serif);margin-top:8px}
+h2{font:400 26px/1.1 var(--serif)}
+.card{background:var(--paper);border-radius:20px;padding:22px;box-shadow:0 0 0 1px var(--line),0 20px 40px -32px rgba(31,40,64,.6);margin-bottom:16px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.meta{color:var(--ink2);font-size:13px;margin:4px 0 14px}
+.btn{padding:10px 16px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:13px}
+.btn.cran{background:var(--cran)}.btn.ghost{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.bars{display:grid;gap:6px;margin:6px 0 14px}
+.bar{display:grid;grid-template-columns:22px 18px 1fr 64px;align-items:center;gap:10px;font-size:13px}
+.bar .n{color:var(--ink3);font-variant-numeric:tabular-nums;text-align:right}
+.bar .sw{width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.bar .tr{position:relative;height:26px;border-radius:7px;background:rgba(31,40,64,.05);overflow:hidden}
+.bar .tr i{position:absolute;inset:0 auto 0 0;border-radius:7px;opacity:.9;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bar .tr span{position:absolute;left:10px;top:0;line-height:26px;font-weight:600;mix-blend-mode:normal}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.bar .v em{display:block;font-style:normal;font-weight:400;font-size:11px;color:var(--ink3)}
+.bar.out{opacity:.45}
+.bar.cut{border-top:1px dashed var(--ink3);padding-top:6px}
+.warn{padding:10px 12px;border-radius:10px;background:#FFF3D6;color:#7A5A12;font-size:13px;margin:0 0 12px}
+.ok{padding:10px 12px;border-radius:10px;background:#E6F0EA;color:var(--spruce);font-size:13px;margin:0 0 12px}
+.sug{display:grid;gap:6px;margin:8px 0 14px}
+.sug div{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.sug i{width:22px;height:22px;border-radius:6px;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.sug b{flex:1}.sug b small{display:block;font-weight:400;color:var(--ink3);font-size:11.5px}
+.sug .c{font-weight:600;font-variant-numeric:tabular-nums;min-width:28px;text-align:right}
+.wed{display:grid;grid-template-columns:52px 1fr 1fr;gap:8px;margin:8px 0 12px}
+.wed input{font:inherit;padding:10px 12px;border-radius:10px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);width:100%}
+.wed input[type=color]{padding:3px;height:42px}
+label.t{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0 12px}
+.gate{max-width:380px;margin:12vh auto;text-align:center}
+.gate input{width:100%;font:inherit;font-size:16px;padding:13px 16px;border-radius:12px;border:0;box-shadow:inset 0 0 0 1px var(--line);margin:16px 0 12px;background:#fff}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style></head><body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="doors.js"></script>
+<script src="poll.js"></script>
+<script>
+// poll.js expects these from the main page
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0"),PREVIEW=false;
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800)}
+const KEYS="chromaAdminKey";
+let K=decodeURIComponent(location.hash.slice(1))||sessionStorage.getItem(KEYS)||"",A=null,WILD={on:true,name:"",hex:"#B9866F",by:""};
+if(location.hash){sessionStorage.setItem(KEYS,K);history.replaceState(null,"",location.pathname)}
+
+const api=async(b)=>b?(await fetch(SITE.poll,{method:"POST",body:JSON.stringify({...b,k:K})})).json():(await fetch(`${SITE.poll}?a=admin&k=${encodeURIComponent(K)}`,{cache:"no-store"})).json();
+const cand=id=>id==="wild"?{id,name:(A.state.wild||{}).name||"Wildcard",hex:(A.state.wild||{}).hex||"#B9866F",by:"Wildcard"}:COTY.find(c=>c.id===id);
+// most votes first; a tie keeps the ballot order, the same rule as the slide studio
+const rank=(r,ids)=>ids.map((id,i)=>({c:cand(id),v:A.counts[r][id]||0,i})).sort((a,b)=>b.v-a.v||a.i-b.i);
+const when=t=>whenCET(Date.parse(t));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+
+function gate(msg){$("app").innerHTML=`<div class="gate"><small class="k">Chroma Advent</small><h1>Vote room</h1>
+  <input id="key" type="password" placeholder="Your ADMIN_KEY" autocomplete="off"><button class="btn" id="go">Open</button>${msg?`<p class="meta" style="margin-top:12px">${msg}</p>`:""}</div>`;
+  $("go").onclick=()=>{K=$("key").value.trim();sessionStorage.setItem(KEYS,K);load()};$("key").onkeydown=e=>{if(e.key==="Enter")$("go").click()}}
+
+async function load(){
+  if(!SITE.poll)return gate("SITE.poll in doors.js is still empty. Paste the web app URL there first.");
+  if(!K)return gate();
+  try{A=await api()}catch(e){return gate("Couldn't reach the vote counter. Check SITE.poll.")}
+  if(!A.ok)return gate("That key didn't match ADMIN_KEY in the script.");
+  if(A.state.wild)WILD={on:true,...A.state.wild};
+  render()}
+
+function bars(r,ids,cut){const L=rank(r,ids),max=Math.max(1,...L.map(x=>x.v)),tot=L.reduce((s,x)=>s+x.v,0)||1;
+  return`<div class="bars">${L.map((x,i)=>`<div class="bar${i>=cut?" out":""}${i===cut?" cut":""}"><span class="n">${i+1}</span><span class="sw" style="background:${x.c.hex}"></span>
+    <span class="tr"><i style="width:${x.v/max*100}%;background:${x.c.hex}"></i><span style="color:${x.v/max>.35&&lum(x.c.hex)<.5?"#fff":"var(--ink)"}">${esc(x.c.name)}</span></span>
+    <span class="v">${x.v}<em>${Math.round(x.v/tot*100)}%</em></span></div>`).join("")}</div>`+
+  (L[cut-1]&&L[cut]&&L[cut-1].v===L[cut].v&&L[cut].v>0?`<div class="warn">Tie at the cut: ${esc(L[cut-1].c.name)} and ${esc(L[cut].c.name)} both have ${L[cut].v}. The one listed first on the ballot goes through.</div>`:"")}
+
+function groups(){const g={};A.suggestions.forEach(s=>{const k=norm(s.name);if(!k)return;(g[k]=g[k]||[]).push(s)});
+  return Object.values(g).map(a=>{a.sort((x,y)=>x.t-y.t);const named=a.find(s=>s.by),hexed=a.find(s=>s.hex);
+    return{name:a[0].name,n:a.length,hex:hexed?hexed.hex:"#B9866F",by:named?named.by:"",first:a[0].t}}).sort((x,y)=>y.n-x.n||x.first-y.first)}
+
+function render(){const st=A.state,R=A.rounds,G=groups();
+  const top=(r,ids,n)=>rank(r,ids).slice(0,n).map(x=>x.c.id);
+  $("app").innerHTML=`<header><div><small class="k">Chroma Advent · Colour of 2027</small><h1>Vote room</h1></div><button class="btn ghost" id="ref">↻ Refresh</button></header>
+
+  <div class="card"><div class="row"><h2 style="flex:1">Round 1 · twelve</h2><b>${A.voters.r1} voters</b></div>
+    <p class="meta">${when(R.r1.opens)} → ${when(R.r1.closes)} · each voter picks two · top six go through</p>
+    ${bars("r1",COTY.map(c=>c.id),WILD.on?6:7)}
+    <h3 style="font:600 13px/1 var(--sans);margin:18px 0 4px">Wildcard suggestions · ${A.suggestions.length}</h3>
+    <p class="meta" style="margin:0">Grouped by name, ignoring capitals and accents. Credit goes to the earliest suggester who left a handle.</p>
+    <div class="sug">${G.length?G.slice(0,30).map((s,i)=>`<div><i style="background:${s.hex}"></i><b>${esc(s.name)}<small>${s.by?`first: ${esc(s.by)}`:"no handle given"}</small></b><span class="c">${s.n}</span><button class="btn ghost" data-g="${i}">Use</button></div>`).join(""):`<p class="meta">None yet.</p>`}</div>
+    <label class="t"><input type="checkbox" id="won" ${WILD.on?"checked":""}> Wildcard joins round 2 (top six + wildcard). Untick for the top seven.</label>
+    <div class="wed"><input type="color" id="wh" value="${WILD.hex}"><input id="wn" placeholder="Wildcard name" value="${esc(WILD.name)}"><input id="wb" placeholder="@handle to credit" value="${esc(WILD.by)}"></div>
+    ${st.r2?`<div class="ok">Round 2 ballot is live: ${st.r2.map(id=>esc(cand(id).name)).join(", ")}.</div>`:""}
+    <button class="btn cran" id="pub2">${st.r2?"Republish":"Publish"} the round 2 ballot</button></div>
+
+  <div class="card"><div class="row"><h2 style="flex:1">Round 2 · seven</h2><b>${A.voters.r2} voters</b></div>
+    <p class="meta">${when(R.r2.opens)} → ${when(R.r2.closes)} · one pick each · top three go to the final</p>
+    ${st.r2?bars("r2",st.r2,3)+(st.r3?`<div class="ok">Final ballot is live: ${st.r3.map(id=>esc(cand(id).name)).join(", ")}.</div>`:"")+`<button class="btn cran" id="pub3">${st.r3?"Republish":"Publish"} the final ballot</button>`:`<p class="meta">Publish the round 2 ballot first.</p>`}</div>
+
+  <div class="card"><div class="row"><h2 style="flex:1">The final · three</h2><b>${A.voters.r3} voters</b></div>
+    <p class="meta">${when(R.r3.opens)} → ${when(R.r3.closes)} · one pick each</p>
+    ${st.r3?bars("r3",st.r3,1):`<p class="meta">Publish the final ballot first.</p>`}</div>
+
+  <div class="card"><h2>Slide studio</h2><p class="meta">Copies every count and the wildcard. In the Colour of 2027 studio, paste it into “Paste votes from the vote room”.</p>
+    <button class="btn" id="cp">Copy votes for the studio</button></div>
+
+  <div class="card"><h2>Test votes</h2><p class="meta">With this on, the page at <b>?preview</b> lets you vote in any round. Test votes are kept apart and never counted (${A.test.r1+A.test.r2+A.test.r3} so far).</p>
+    <div class="row"><button class="btn ${st.test?"cran":""}" id="tt">${st.test?"Turn test votes off":"Turn test votes on"}</button><button class="btn ghost" id="tc">Delete test votes</button></div></div>`;
+
+  $("ref").onclick=load;
+  document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const s=G[+b.dataset.g];WILD={on:true,name:s.name,hex:s.hex,by:s.by};render();toast(`${s.name} set as the wildcard`)});
+  $("won").onchange=e=>{WILD.on=e.target.checked;render()};
+  $("wh").oninput=e=>WILD.hex=e.target.value;$("wn").oninput=e=>WILD.name=e.target.value;$("wb").oninput=e=>WILD.by=e.target.value;
+  const act=async(b,msg)=>{try{const j=await api(b);if(!j.ok)throw 0;toast(msg);await load()}catch(e){toast("Didn't save. Try again.")}};
+  $("pub2").onclick=()=>{if(WILD.on&&!WILD.name.trim())return toast("Give the wildcard a name first");
+    const ids=top("r1",COTY.map(c=>c.id),WILD.on?6:7),list=WILD.on?[...ids,"wild"]:ids;
+    if(Date.now()<Date.parse(R.r1.closes)&&!confirm("Round 1 is still open. Publish the round 2 ballot anyway?"))return;
+    act({a:"set",r2:list,wild:WILD.on?{name:WILD.name.trim(),hex:WILD.hex,by:WILD.by.trim()}:null},"Round 2 ballot published")};
+  if($("pub3"))$("pub3").onclick=()=>{if(Date.now()<Date.parse(R.r2.closes)&&!confirm("Round 2 is still open. Publish the final anyway?"))return;
+    act({a:"set",r3:top("r2",st.r2,3)},"Final ballot published")};
+  $("tt").onclick=()=>act({a:"set",test:!st.test},st.test?"Test votes off":"Test votes on");
+  $("tc").onclick=()=>confirm("Delete every test vote?")&&act({a:"set",clearTest:true},"Test votes deleted");
+  $("cp").onclick=()=>{const w=st.wild;const data={chromaVotes:1,votes:A.counts,wild:{on:!!(st.r2?st.r2.includes("wild"):WILD.on),name:w?w.name:WILD.name,hex:w?w.hex:WILD.hex,by:w?w.by:WILD.by}};
+    navigator.clipboard.writeText(JSON.stringify(data)).then(()=>toast("Copied. Paste it in the studio"),()=>prompt("Copy this:",JSON.stringify(data)))};
+}
+load();
+</script>
+</body></html>
