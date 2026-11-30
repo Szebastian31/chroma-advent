@@ -9,7 +9,7 @@ const SITE = {
   threads: "",                 // e.g. "https://www.threads.com/@yourname" · used on the vote doors
   poll: "https://script.google.com/macros/s/AKfycbyr3fhfCDMUMTC41r9l-PIX-Qv_WJAkmQxgHElBPUcK4tk3bQ9oymVDjcEp1SlwSJ7vuA/exec",                   // the vote counter URL from Google Apps Script · empty = vote on Threads instead
   hueTest: "https://szebastian31.github.io/hue-test/",
-  covers: "1"                  // covers.sh updates this by itself
+  covers: "1796043179"                  // covers.sh updates this by itself
 };
 
 // [button, slot file, description]
@@ -51,7 +51,7 @@ const DOORS = [
  {d:21, kind:"Colour of 2027", title:"Longest Night", sub:"The final vote · three finalists", poll:"r3", vote:"Vote in the poll in the first reply to today's Threads post. It's open for 24 hours.", pal:["#F2E6B8","#C9D3E8","#3B4F7A","#1C2B4A","#0B1426"], files:PW},
  {d:22, kind:"Printables", title:"Noël Atelier", sub:"Six wrapping papers, one family", pal:["#F3EAD7","#E6B3A6","#D9BE86","#8FA897","#9C2F38","#1E4436","#1F2840"],
   files:[["Wrapping papers","wrapping-paper.zip","6 papers · A4 + A3 vector PDF · SVG + PNG tiles"],...PW]},
- {d:23, kind:"Printables", title:"Gift Tags", sub:"Kraft & Ribbon · eight tags to match the wrapping paper", pal:["#F4EBDD","#C9A77C","#7D8F69","#6B4F36","#2B2A33"], files:[["Gift tags","gift-tags.pdf","One A4 sheet · 8 tags · 300 dpi"],...PW]},
+ {d:23, kind:"Printables", title:"Gift Tags", sub:"Kraft & Ribbon · eight tags to match the wrapping paper", pal:["#F4EBDD","#C9A77C","#B8893A","#7D8F69","#9C2F38","#6B4F36","#1E4436","#2B2A33"], files:[["Gift tags","gift-tags.pdf","One A4 sheet · 8 tags · 300 dpi"],...PW]},
  {d:24, kind:"Painted Words", title:"O Holy Night", sub:"Correggio, Holy Night, c. 1528–1530", pal:["#DBB161","#B57533","#68592F","#853514","#643614"], files:PW},
  {d:25, kind:"Hue Test", title:"Hue Test", sub:"Merry Christmas · three colour games, a sketchbook and the Sugared Rose palette", play:true, pal:["#D89C8C","#DC8282","#B28F87","#5B7884","#705250","#4F4859"], files:PW},
  {d:26, kind:"Colour of 2027", title:"Colour of 2027", sub:"The reveal", pal:["#F4F1EA","#D9D4C7","#B5B0A5","#5F5B55","#C9A15A"], files:PW}
