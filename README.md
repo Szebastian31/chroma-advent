@@ -1,21 +1,21 @@
-# Chroma Advent · downloads page
+# Chroma Advent · 1–26 December 2026
 
-One page for all 26 doors. Each door unlocks by itself at 10:30 Gliwice time (CET) on its day:
-4:30 in New York, 18:30 in Kyoto, so every door lands on the same date everywhere.
+Twenty-six doors, one a day. Each door opens at 10:30 Gliwice time (CET), which is 4:30 in New York and 18:30 in Kyoto, so it lands on the same date everywhere.
 
-Live at https://szebastian31.github.io/chroma-advent/
+Behind each door: a colour palette, phone wallpapers, and something to print or play. All free.
 
-## Upload a door
+**Open the calendar → https://szebastian31.github.io/chroma-advent/**
 
-```bash
-cd ~/Projects/chroma-advent
-bash door.sh 7
-```
+## Using the files
 
-Drag each file it asks for into the Terminal window and press Enter. It renames, uploads and publishes.
+Free for personal use: your phone, your prints, your gifts.
+Please don't resell or reupload the files.
+Sharing a screenshot with a link back is always welcome.
 
-## Useful links
+#ChromaAdvent
 
-- `?preview` shows every door unlocked, for checking.
-- `#door-07` opens straight to door 7.
-- Coffee and Threads links go at the top of `doors.js`.
+## About this repo
+
+This repository hosts the calendar page. If you came here looking for downloads, the calendar page above is the best place to get them, one door at a time.
+
+Made by [Szymon Szyguła](https://github.com/Szebastian31).
