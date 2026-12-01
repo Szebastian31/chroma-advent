@@ -4,17 +4,17 @@
 
 const COTY = [
  {id:"aqu",name:"Aqua Splash",by:"Pantone · Colour of the Year 2027",hex:"#85CED1"},
- {id:"che",name:"Cherry Red",by:"Chroma pick",hex:"#8B000E"},
- {id:"pow",name:"Powder Blue",by:"Chroma pick",hex:"#B7D8EA"},
- {id:"dog",name:"Pale Dogwood",by:"Chroma pick",hex:"#E6B8C7"},
  {id:"chi",name:"Chili Pepper",by:"Pantone · runway",hex:"#9B1B30"},
- {id:"lav",name:"Lavender Oil",by:"Pantone · runway",hex:"#B3A5C4"},
- {id:"sag",name:"Soulful Sage",by:"Dulux",hex:"#B4BFA1"},
- {id:"web",name:"Webster Green",by:"Benjamin Moore",hex:"#4C7A5A"},
- {id:"mar",name:"Marle",by:"Little Greene",hex:"#8B6F5C"},
- {id:"dee",name:"Deep Rooted",by:"Dutch Boy",hex:"#A4532F"},
+ {id:"ani",name:"Anise Flower",by:"Pantone · runway",hex:"#F1E3A8"},
  {id:"lum",name:"Luminous Blue",by:"WGSN × Coloro",hex:"#2A4FBF"},
- {id:"ros",name:"Rose Earth",by:"Graham & Brown",hex:"#C19A8B"}];
+ {id:"ros",name:"Rose Earth",by:"Graham & Brown",hex:"#C19A8B"},
+ {id:"web",name:"Webster Green",by:"Benjamin Moore",hex:"#4C7A5A"},
+ {id:"lav",name:"Lavender Oil",by:"Pantone · runway",hex:"#B3A5C4"},
+ {id:"dee",name:"Deep Rooted",by:"Dutch Boy",hex:"#A4532F"},
+ {id:"sag",name:"Soulful Sage",by:"Dulux",hex:"#B4BFA1"},
+ {id:"mar",name:"Marle",by:"Little Greene",hex:"#8B6F5C"},
+ {id:"pow",name:"Powder Blue",by:"Chroma pick",hex:"#B7D8EA"},
+ {id:"dog",name:"Pale Dogwood",by:"Chroma pick",hex:"#E6B8C7"}];
 const RESULTS = {r1:18, r2:21, r3:26};   // the door where each round's result appears
 const ROUNDNAME = {r1:"Round 1 of 3", r2:"Round 2 of 3", r3:"The final"};
 
