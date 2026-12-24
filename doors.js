@@ -9,7 +9,7 @@ const SITE = {
   threads: "",                 // e.g. "https://www.threads.com/@yourname" · used on the vote doors
   poll: "",                   // the vote counter URL from Google Apps Script · empty = vote on Threads instead
   hueTest: "https://szebastian31.github.io/hue-test/",
-  covers: "1"                  // covers.sh updates this by itself
+  covers: "1798109590"                  // covers.sh updates this by itself
 };
 
 // [button, slot file, description]
