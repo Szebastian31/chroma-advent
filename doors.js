@@ -55,7 +55,7 @@ const DOORS = [
  {d:24, kind:"Painted Words", title:"O Holy Night", sub:"Correggio, Holy Night, c. 1528–1530", pal:["#DBB161","#B57533","#68592F","#853514","#643614"], files:PW},
  {d:25, kind:"Hue Test", title:"Hue Test", sub:"Merry Christmas · three colour games, a sketchbook and the Sugared Rose palette", play:true, pal:["#D89C8C","#DC8282","#B28F87","#5B7884","#705250","#4F4859"], files:PW},
  {d:26, kind:"Colour of 2027", title:"Lavender Oil", sub:"Your Colour of 2027 · five wallpapers for every screen and the 7-colour palette", pal:["#2A2233","#5B4C72","#B3A5C4","#DDD4E8","#F4EFE7","#8C9880","#B8995F"],
-  files:[["iPhone 18 Pro","wp26-iphone18pro.zip","5 wallpapers · 1206 × 2622",1],["iPhone 18 Pro Max","wp26-iphone18promax.zip","5 wallpapers · 1320 × 2868",1],
+  files:[["iPhone 18 Pro Max","wp26-iphone18promax.zip","5 wallpapers · 1320 × 2868",1],
          ["iPhone Duo · open","wp26-duo-inner.zip","5 wallpapers · 2670 × 1878",1],["iPhone Duo · closed","wp26-duo-outer.zip","5 wallpapers · 1398 × 2034",1],
          ["OPPO Find X10 Pro Max","wp26-oppo.zip","5 wallpapers · 1272 × 2772",1],["Other Android phones","wp26-android.zip","5 wallpapers · 1080 × 2400",1],
          ["Desktop · 4K","wp26-desktop.zip","5 wallpapers · 3840 × 2160",1],PAL]}
