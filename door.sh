@@ -17,6 +17,7 @@ case $((10#$N)) in
   7|13) SLOTS="textures:Textures wallpapers:Wallpapers" ;;
   22) SLOTS="wrapping-paper:WrappingPapers wallpapers:Wallpapers" ;;
   23) SLOTS="gift-tags:GiftTags wallpapers:Wallpapers" ;;
+  26) SLOTS="" ;;   # wallpapers: device folders, handled below · palette: made by the page
   *) SLOTS="wallpapers:Wallpapers" ;;
 esac
 
@@ -24,9 +25,28 @@ gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Door
 TMP=$(mktemp -d)
 
 echo ""
-echo "Door $N · drag each file from Finder into this window, then press Enter."
-echo "Press Enter on an empty line to skip a file."
+[ -n "$SLOTS" ] && echo "Door $N · drag each file from Finder into this window, then press Enter."
+[ -n "$SLOTS" ] && echo "Press Enter on an empty line to skip a file."
 echo ""
+# Door 26: wallpapers come as one folder per device (ChromaAdvent_Door26_LavenderOil_<Device>), zipped here
+if [ "$((10#$N))" = 26 ]; then
+  echo "Door 26 · drag the folder that holds your device folders (or a single device folder) into this window, then press Enter."
+  printf "  folder ← "
+  read src
+  src="${src%\"}"; src="${src#\"}"; src="${src%\'}"; src="${src#\'}"; src="${src% }"; src="${src%/}"
+  if [ ! -d "$src" ]; then echo "  ✗ that's not a folder"; exit 1; fi
+  case "$(basename "$src")" in ChromaAdvent_Door26_LavenderOil_*) DIRS="$src" ;; *) DIRS=$(find "$src" -maxdepth 1 -type d -name 'ChromaAdvent_Door26_LavenderOil_*' | sort) ;; esac
+  [ -z "$DIRS" ] && { echo "  ✗ no folders named ChromaAdvent_Door26_LavenderOil_… in there"; exit 1; }
+  echo "$DIRS" | while IFS= read -r d; do
+    name=$(basename "$d"); dev="${name#ChromaAdvent_Door26_LavenderOil_}"
+    case "$dev" in iPhone18Pro|iPhone18ProMax|iPhoneDuo-inner|iPhoneDuo-outer|OPPO-FindX10ProMax|Android|Desktop-4K) ;; *) echo "  ! $name: the page doesn't know the device \"$dev\", so it won't get a button. Rename the folder to one of: iPhone18Pro iPhone18ProMax iPhoneDuo-inner iPhoneDuo-outer OPPO-FindX10ProMax Android Desktop-4K" ;; esac
+    ( cd "$(dirname "$d")" && zip -r -X -q "$TMP/$name.zip" "$name" -x '*.DS_Store' )
+    gh release delete-asset "$TAG" "$name.zip" -y >/dev/null 2>&1 || true
+    echo "  uploading $name.zip ($(du -h "$TMP/$name.zip" | cut -f1))…"
+    gh release upload "$TAG" "$TMP/$name.zip" --clobber
+    echo "  ✓ $name.zip"
+  done
+fi
 for pair in $SLOTS; do
   slot="${pair%%:*}"; name="${pair##*:}"
   printf "  %-16s ← " "$slot"
@@ -50,7 +70,7 @@ rm -rf "$TMP"
 # write the list the page reads
 mkdir -p files
 gh release view "$TAG" --json assets --jq '
-  {"Calendar":"calendar","VillageLineArt":"village-lineart","VillagePainted":"village-painted","Wallpapers":"wallpapers","Palette":"palette","Textures":"textures","WrappingPapers":"wrapping-paper","GiftTags":"gift-tags"} as $k
+  {"Calendar":"calendar","VillageLineArt":"village-lineart","VillagePainted":"village-painted","Wallpapers":"wallpapers","Palette":"palette","Textures":"textures","WrappingPapers":"wrapping-paper","GiftTags":"gift-tags","LavenderOil_iPhone18Pro":"wp26-iphone18pro","LavenderOil_iPhone18ProMax":"wp26-iphone18promax","LavenderOil_iPhoneDuo-inner":"wp26-duo-inner","LavenderOil_iPhoneDuo-outer":"wp26-duo-outer","LavenderOil_OPPO-FindX10ProMax":"wp26-oppo","LavenderOil_Android":"wp26-android","LavenderOil_Desktop-4K":"wp26-desktop"} as $k
   | [.assets[] | {n:(.name | sub("^ChromaAdvent_Door[0-9]+_";"") | sub("\\.[^.]+$";"")), name, size}
      | select($k[.n]) | {key:$k[.n], value:{url:("https://github.com/'"$REPO"'/releases/download/'"$TAG"'/" + .name), size}}]
   | from_entries' > "files/$N.json"

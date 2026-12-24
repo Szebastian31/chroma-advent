@@ -7,9 +7,9 @@ const SITE = {
   opensAt: "10:30",            // Gliwice time (CET)
   buycoffee: "https://buycoffee.to/szebastian",   // leave empty to hide the coffee buttons
   threads: "",                 // e.g. "https://www.threads.com/@yourname" · used on the vote doors
-  poll: "https://script.google.com/macros/s/AKfycbyr3fhfCDMUMTC41r9l-PIX-Qv_WJAkmQxgHElBPUcK4tk3bQ9oymVDjcEp1SlwSJ7vuA/exec",                   // the vote counter URL from Google Apps Script · empty = vote on Threads instead
+  poll: "",                   // the vote counter URL from Google Apps Script · empty = vote on Threads instead
   hueTest: "https://szebastian31.github.io/hue-test/",
-  covers: "1796043179"                  // covers.sh updates this by itself
+  covers: "1"                  // covers.sh updates this by itself
 };
 
 // [button, slot file, description]
@@ -54,5 +54,9 @@ const DOORS = [
  {d:23, kind:"Printables", title:"Gift Tags", sub:"Kraft & Ribbon · eight tags to match the wrapping paper", pal:["#F4EBDD","#C9A77C","#B8893A","#7D8F69","#9C2F38","#6B4F36","#1E4436","#2B2A33"], files:[["Gift tags","gift-tags.pdf","One A4 sheet · 8 tags · 300 dpi"],...PW]},
  {d:24, kind:"Painted Words", title:"O Holy Night", sub:"Correggio, Holy Night, c. 1528–1530", pal:["#DBB161","#B57533","#68592F","#853514","#643614"], files:PW},
  {d:25, kind:"Hue Test", title:"Hue Test", sub:"Merry Christmas · three colour games, a sketchbook and the Sugared Rose palette", play:true, pal:["#D89C8C","#DC8282","#B28F87","#5B7884","#705250","#4F4859"], files:PW},
- {d:26, kind:"Colour of 2027", title:"Colour of 2027", sub:"The reveal", pal:["#F4F1EA","#D9D4C7","#B5B0A5","#5F5B55","#C9A15A"], files:PW}
+ {d:26, kind:"Colour of 2027", title:"Lavender Oil", sub:"Your Colour of 2027 · five wallpapers for every screen and the 7-colour palette", pal:["#2A2233","#5B4C72","#B3A5C4","#DDD4E8","#F4EFE7","#8C9880","#B8995F"],
+  files:[["iPhone 18 Pro","wp26-iphone18pro.zip","5 wallpapers · 1206 × 2622",1],["iPhone 18 Pro Max","wp26-iphone18promax.zip","5 wallpapers · 1320 × 2868",1],
+         ["iPhone Duo · open","wp26-duo-inner.zip","5 wallpapers · 2670 × 1878",1],["iPhone Duo · closed","wp26-duo-outer.zip","5 wallpapers · 1398 × 2034",1],
+         ["OPPO Find X10 Pro Max","wp26-oppo.zip","5 wallpapers · 1272 × 2772",1],["Other Android phones","wp26-android.zip","5 wallpapers · 1080 × 2400",1],
+         ["Desktop · 4K","wp26-desktop.zip","5 wallpapers · 3840 × 2160",1],PAL]}
 ];
